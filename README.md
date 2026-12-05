@@ -1,8 +1,29 @@
-# Inbox GO
+<p align="center">
+  <img src="docs/images/hero.png" alt="Inbox GO — メールとSlackの未読、押すのは GO だけ。" width="100%">
+</p>
 
-**メールとSlackの未読、押すのは GO だけ。**
+<p align="center">
+  <b>メールとSlackの未読、押すのは GO だけ。</b><br>
+  Claude が毎朝と夕方に Gmail と Slack を読み、やるべきものだけを一覧にして、選んだ分の返信下書きを作ります。
+</p>
 
-![推奨は選択済み。変えたい所だけ押してGO](docs/images/selector.png)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34D399?style=flat-square" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/Claude_Code-skill-111?style=flat-square" alt="Claude Code skill">
+  <img src="https://img.shields.io/badge/Gmail-%E5%AF%BE%E5%BF%9C-EA4335?style=flat-square" alt="Gmail">
+  <img src="https://img.shields.io/badge/Slack-%E5%AF%BE%E5%BF%9C-4A154B?style=flat-square" alt="Slack">
+  <img src="https://img.shields.io/badge/%E9%80%81%E4%BF%A1-%E3%81%97%E3%81%AA%E3%81%84-3B82F6?style=flat-square" alt="送信しない">
+</p>
+
+<p align="center">
+  <a href="#建て方セットアップ">建て方</a> ·
+  <a href="#1日の流れ">1日の流れ</a> ·
+  <a href="#安心して任せられる理由">安心の理由</a> ·
+  <a href="#みんなで作っていきたい">みんなで作る</a> ·
+  <a href="#english">English</a>
+</p>
+
+---
 
 AIで仕事はどんどん速くなるのに、メールとSlackの通知は増える一方。AIに任せても、返し忘れや見落としは起きます。
 
@@ -10,9 +31,9 @@ Inbox GO は、Claude Code のデスクトップアプリで動く無料のス�
 
 各件には「不要／すすめる／詳細」の3つのボタンがあり、Claude の推奨が最初から選ばれています。変えたい所だけ押して GO を押すと、**選ばれた分だけ** 返信の下書きを作ります。送信は自分で押します。
 
-> サービスにする道もありましたが、みんなに自由に改造してほしいので、オープンソース（MIT）で公開しています。[みんなで作っていきたい](#みんなで作っていきたい) も読んでもらえるとうれしいです。
+![集める → しぼる → GO を押す](docs/images/flow.png)
 
-[English summary](#english)
+> サービスにする道もありましたが、みんなに自由に改造してほしいので、オープンソース（MIT）で公開しています。[みんなで作っていきたい](#みんなで作っていきたい) も読んでもらえるとうれしいです。
 
 ---
 
@@ -104,7 +125,9 @@ inbox-go を毎朝8時と夕方18時に定期実行して
 6. **選ばれた分だけ作業**: すすめる＝下書きを作る、詳細＝中身と返信案を見せて聞く、不要＝何もしない
 7. **台帳に記録**: 見た件は全部記録するので、次は新着だけが出ます
 
-![GOを押すと選んだ分だけ下書きを作る](docs/images/result.png)
+![推奨は選択済み。変えたい所だけ押す](docs/images/select.png)
+
+![GO で選んだ分だけ下書きを作る](docs/images/result.png)
 
 ## 安心して任せられる理由
 
