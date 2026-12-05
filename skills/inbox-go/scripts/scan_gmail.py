@@ -55,8 +55,17 @@ NOISE = re.compile(
 
 
 # 自動送信の差出人。件名に ACTION の語があるものだけ「要確認の通知」に出す
-# info@ や support@ は人が返信してくる窓口でもあるので、ここには入れない
+# 必ず自動送信と言える差出人
 AUTO = re.compile(r"no-?reply|do-?not-?reply|notifications?@|notify@|alerts?@|receipts?@|newsletter|mailer-daemon|bounces?@", re.I)
+# 窓口のアドレス。メルマガにも人の返信にも使われるので、こちらから送ったことのないスレッドだけ通知扱いにする
+DESK = re.compile(r"info@|support@|news@|mail@|hello@|team@|press@|service|account|magazine|marketing|campaign|offers?@|promo", re.I)
+
+
+def is_bulk(msg):
+    """配信停止ヘッダーなど、一斉配信・自動送信の印が付いているか（人の返信には付かない）"""
+    auto = header(msg, "auto-submitted").lower()
+    return bool(header(msg, "list-unsubscribe") or header(msg, "precedence").lower() in ("bulk", "list", "junk")
+                or (auto and auto != "no"))
 ACTION = re.compile(r"重要|至急|期限|要確認|要対応|ご確認ください|お手続き|未払|支払.*(失敗|期日|超過)|失敗|停止|凍結|ロック|不正|漏[洩えい]|セキュリティ|ログイン|サインイン|新しい端末|見慣れない|パスワード|承認依頼|確認依頼|"
                     r"action required|overdue|failed|suspend|verify|expire|sign-?in|log-?in|security alert|new device|password", re.I)
 # 本文に出てきた秘密値らしきものは、スキャン結果に出す前に伏せる
@@ -178,7 +187,9 @@ def inspect(item, ledger, chars):
         return dict(kind="drafted", line=f"{head} | {subject}")
     if STAFF and STAFF.search(last_from) and (not STAFF_ACCOUNT or acct.endswith(STAFF_ACCOUNT)) and "star" not in src:
         return dict(kind="staff", line=f"{re.sub(r'<.*?>', '', last_from)[:14]} | {subject}")
-    if (NOISE.search(last_from) or AUTO.search(last_from)) and "star" not in src and "form" not in src:
+    talked = any(ME.search(f) for f in froms)
+    automated = NOISE.search(last_from) or AUTO.search(last_from) or is_bulk(last) or (DESK.search(last_from) and not talked)
+    if automated and "star" not in src and "form" not in src:
         return notice(acct, tid, last_from, subject)
     if "stalled" in src and "inbox" not in src and "star" not in src and "form" not in src:
         if age < STALLED_DAYS or not any(ME.search(f) for f in froms):
