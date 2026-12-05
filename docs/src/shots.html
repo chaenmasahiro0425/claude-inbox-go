@@ -1,0 +1,97 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>Inbox GO images</title>
+<!-- README の画像（hero / flow / select / result）を描く。render_images.py が ?s=<名前> で開いて撮る -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:640px;overflow:hidden;background:#08090B;color:#fff;-webkit-font-smoothing:antialiased;
+ font-family:system-ui,-apple-system,"SF Pro Display","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif}
+.glow{position:absolute;inset:0;background:radial-gradient(620px 360px at 80% 12%,rgba(52,211,153,.22),transparent 70%),
+ radial-gradient(560px 420px at 8% 100%,rgba(59,130,246,.16),transparent 70%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+ background-size:40px 40px;-webkit-mask-image:radial-gradient(760px 460px at 50% 40%,#000 25%,transparent 75%)}
+.grad{background:linear-gradient(92deg,#A7F3D0 0%,#34D399 45%,#5EEAD4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:rgba(255,255,255,.62)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:rgba(255,255,255,.74);
+ padding:6px 14px 6px 8px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.04)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:rgba(255,255,255,.86);
+ padding:7px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+.win{position:absolute;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16);
+ box-shadow:0 0 0 1px rgba(0,0,0,.4),0 40px 120px rgba(0,0,0,.6),0 0 90px rgba(52,211,153,.18)}
+.win img{display:block;width:100%}
+.frame{position:absolute;inset:0;display:none}
+.frame:target,.frame.on{display:block}
+h1{font-weight:700;letter-spacing:-.03em;line-height:1}
+h2{font-weight:700;letter-spacing:-.01em;line-height:1.22}
+.step{position:absolute;top:208px;width:340px;height:300px;border-radius:20px;border:1px solid rgba(255,255,255,.12);
+ background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));padding:28px 28px}
+.step .n{font-size:13px;font-weight:700;letter-spacing:.12em;color:#34D399}
+.step .ic{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:18px 0 20px;
+ background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}
+.step h3{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.step p{font-size:15.5px;line-height:1.7;color:rgba(255,255,255,.66);margin-top:12px}
+.arrow{position:absolute;top:342px;color:rgba(255,255,255,.35);font-size:28px}
+</style></head><body>
+<!-- アプリのアイコン（受信トレイ＋GOの矢印）。<svg><use href="#logo"/></svg> で使う -->
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset=".55" stop-color="#34D399"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+<symbol id="logo" viewBox="0 0 120 120"><rect x="2" y="2" width="116" height="116" rx="30" fill="url(#lg)"/>
+<path d="M28 64 L36 36 Q37.5 31 43 31 H77 Q82.5 31 84 36 L92 64 V82 Q92 89 85 89 H35 Q28 89 28 82 Z" fill="none" stroke="#04241A" stroke-width="7" stroke-linejoin="round"/>
+<path d="M28 64 H46 Q49 64 50 67 Q52 73 60 73 Q68 73 70 67 Q71 64 74 64 H92" fill="none" stroke="#04241A" stroke-width="7" stroke-linejoin="round"/>
+<path d="M52 41 L68 50 L52 59 Z" fill="#04241A"/></symbol></defs></svg>
+<div class="glow"></div><div class="grid"></div>
+
+<!-- 見出し画像（GitHub のソーシャルプレビューにも使える 2:1） -->
+<div class="frame" id="hero">
+ <div style="position:absolute;left:76px;top:0;bottom:0;width:520px;display:flex;flex-direction:column;justify-content:center">
+  <div><span class="eyebrow"><svg width="24" height="24"><use href="#logo"/></svg>Claude Code skill · Open source</span></div>
+  <h1 style="font-size:92px;margin-top:26px">Inbox <span class="grad">GO</span></h1>
+  <div style="font-size:25px;font-weight:600;margin-top:22px;line-height:1.5">メールとSlackの未読<br><span class="mut">押すのは GO だけ。</span></div>
+  <div style="display:flex;gap:8px;margin-top:30px;flex-wrap:wrap">
+   <span class="chip"><span class="dot" style="background:#EA4335"></span>Gmail</span>
+   <span class="chip"><span class="dot" style="background:#E01E5A"></span>Slack</span>
+   <span class="chip"><span class="dot" style="background:#34D399"></span>毎朝・夕方に自動</span>
+   <span class="chip"><span class="dot" style="background:#93C5FD"></span>送信はしない</span></div>
+ </div>
+ <div class="win" style="left:640px;top:70px;width:720px"><img src="_win_list.png"></div>
+</div>
+
+<!-- 3ステップ -->
+<div class="frame" id="flow">
+ <div style="position:absolute;left:0;right:0;top:64px;text-align:center">
+  <span class="eyebrow"><svg width="24" height="24"><use href="#logo"/></svg>How it works</span>
+  <h2 style="font-size:40px;margin-top:20px">毎朝と夕方に<span class="grad">一覧ができあがって待っている</span></h2></div>
+ <div class="step" style="left:66px"><div class="n">STEP 1</div><div class="ic">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></div>
+  <h3>集める</h3><p>Gmail（複数アカウント）と<br>Slackのメンション・DMを<br>Claudeが自動で読みます</p></div>
+ <div class="arrow" style="left:420px">→</div>
+ <div class="step" style="left:470px"><div class="n">STEP 2</div><div class="ic">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg></div>
+  <h3>しぼる</h3><p>前に見た件は台帳で除き<br>自分が動くべきものだけを<br>推奨つきの一覧にします</p></div>
+ <div class="arrow" style="left:824px">→</div>
+ <div class="step" style="left:874px"><div class="n">STEP 3</div><div class="ic">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#34D399"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></div>
+  <h3>GO を押す</h3><p>選んだ分だけ返信の下書きを<br>作ります。送信は自分で<br>目を通してから</p></div>
+</div>
+
+<!-- 説明用：一覧 -->
+<div class="frame" id="select">
+ <div style="position:absolute;left:72px;top:0;bottom:0;width:400px;display:flex;flex-direction:column;justify-content:center">
+  <span class="eyebrow" style="align-self:flex-start"><svg width="24" height="24"><use href="#logo"/></svg>Inbox GO</span>
+  <h2 style="font-size:46px;margin-top:22px">推奨は<br><span class="grad">選択済み</span></h2>
+  <p class="mut" style="font-size:18px;line-height:1.8;margin-top:20px">各件に「不要／すすめる／詳細」<br>変えたい所だけ押して<br>条件は補足欄に一言</p></div>
+ <div class="win" style="left:510px;top:22px;width:700px"><img src="_win_list.png"></div>
+</div>
+
+<!-- 説明用：結果 -->
+<div class="frame" id="result">
+ <div style="position:absolute;left:72px;top:0;bottom:0;width:400px;display:flex;flex-direction:column;justify-content:center">
+  <span class="eyebrow" style="align-self:flex-start"><svg width="24" height="24"><use href="#logo"/></svg>Inbox GO</span>
+  <h2 style="font-size:46px;margin-top:22px">GO で<br><span class="grad">下書きまで</span></h2>
+  <p class="mut" style="font-size:18px;line-height:1.8;margin-top:20px">選んだ分だけ作業します<br>送信は自分で押すので<br>勝手に送られることはありません</p></div>
+ <div class="win" style="left:510px;top:22px;width:700px"><img src="_win_result.png"></div>
+</div>
+
+<script>
+const s=new URLSearchParams(location.search).get('s')||'hero';
+document.getElementById(s).classList.add('on');
+</script></body></html>

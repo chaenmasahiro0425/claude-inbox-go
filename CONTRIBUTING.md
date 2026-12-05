@@ -32,6 +32,12 @@ bash -n scripts/install.sh
 HOME="$(mktemp -d)" CLAUDE_SKILLS_DIR= ./scripts/install.sh
 ```
 
+README の画像（`docs/images/`）は、ダミーデータから作り直せます（Playwright が要ります）。
+
+```bash
+python3 docs/src/render_images.py
+```
+
 ## Pull Request の出し方
 
 1. フォークして、`feat-<内容>` か `fix-<内容>` のブランチを切る
