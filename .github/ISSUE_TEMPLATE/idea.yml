@@ -1,0 +1,23 @@
+name: アイデア・要望 / Idea
+description: こうなってほしい、こんな使い方をしたい、を教えてください
+labels: ["idea"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 困っていること / Problem
+      placeholder: Outlook のメールも一緒に見たい など
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: こうなるとうれしい / Proposal
+  - type: dropdown
+    id: help
+    attributes:
+      label: 自分でも手を動かせますか / Can you help build it?
+      options:
+        - アイデアだけ / Idea only
+        - 一緒に作りたい / I'd like to help
+        - PR を出せそう / I can send a PR

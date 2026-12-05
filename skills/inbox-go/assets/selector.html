@@ -1,0 +1,43 @@
+<style>
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-bottom:0.5px solid var(--border)}
+.bd{font-size:11px;padding:2px 6px;border-radius:6px;text-align:center;white-space:nowrap}
+.p1{background:var(--bg-danger);color:var(--text-danger)}.p2{background:var(--bg-warning);color:var(--text-warning)}.p3{background:var(--bg-neutral);color:var(--text-secondary)}
+.ttl{font-size:14px;font-weight:500;margin:0}.sum{font-size:12px;color:var(--text-secondary);margin:2px 0 0;line-height:1.5}.act{font-size:12px;color:var(--text-accent);margin:2px 0 0}
+.seg{display:flex;gap:4px}.seg button{font-size:12px;padding:4px 8px;height:auto}
+.seg button.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.seg button.on.n{background:var(--bg-neutral);color:var(--text-secondary);border-color:var(--border-strong)}
+.sec{font-size:13px;color:var(--text-secondary);margin:18px 0 2px;font-weight:500}
+</style>
+<h2 class="sr-only">未読対応の一覧。各件を不要・すすめる・詳細から選び、GOで実行を依頼する</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 6px">
+<span style="font-size:13px;color:var(--text-secondary)" id="cnt"></span>
+<span style="flex:1"></span>
+<button type="button" id="allrec">推奨どおりに戻す</button>
+<button type="button" id="alln">全部不要にする</button>
+</div>
+<div id="list"></div>
+<div style="margin-top:16px">
+<textarea id="memo" placeholder="補足（例：G1は275万円で承諾する、S3は上限50ドルで許可）" style="width:100%;min-height:60px;font-size:13px"></textarea>
+<div style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" id="go" style="font-size:15px;padding:8px 28px;background:var(--fill-primary);color:var(--on-primary);border:none">GO ↗</button></div>
+</div>
+<script>
+const D=/*__DATA__*/[];
+const st={},rec={};
+const L=document.getElementById('list');
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+D.forEach(([sec,items])=>{L.appendChild(el('p','sec',sec+'（'+items.length+'件）'));
+items.forEach(([id,p,who,t,s,a,r])=>{rec[id]=r;st[id]=r;const d=el('div','row');
+d.appendChild(el('span','bd p'+p,id));
+const m=el('div');m.appendChild(el('p','ttl',t));m.appendChild(el('p','sum',who+(s?'｜'+s:'')));m.appendChild(el('p','act','→ '+a));d.appendChild(m);
+const g=el('div','seg');g.dataset.id=id;[['n','不要'],['s','すすめる'],['d','詳細']].forEach(([v,l])=>{const b=el('button',null,l);b.type='button';b.dataset.v=v;g.appendChild(b);});
+d.appendChild(g);L.appendChild(d);});});
+function paint(){document.querySelectorAll('.seg').forEach(g=>{const id=g.dataset.id;g.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===st[id]);b.classList.toggle('n',b.dataset.v==='n');});});
+const c={s:0,d:0,n:0};Object.values(st).forEach(v=>c[v]++);document.getElementById('cnt').textContent=`すすめる ${c.s}・詳細 ${c.d}・不要 ${c.n}`;}
+L.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;st[b.parentNode.dataset.id]=b.dataset.v;paint();});
+document.getElementById('allrec').onclick=()=>{Object.keys(rec).forEach(k=>st[k]=rec[k]);paint();};
+document.getElementById('alln').onclick=()=>{Object.keys(st).forEach(k=>st[k]='n');paint();};
+document.getElementById('go').onclick=()=>{const g={s:[],d:[],n:[]};Object.entries(st).forEach(([k,v])=>g[v].push(k));
+const m=document.getElementById('memo').value.trim();
+sendPrompt(`GO\nすすめる: ${g.s.join(', ')||'なし'}\n詳細: ${g.d.join(', ')||'なし'}\n不要: ${g.n.join(', ')||'なし'}`+(m?`\n補足: ${m}`:''));};
+paint();
+</script>

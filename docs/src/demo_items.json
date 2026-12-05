@@ -1,0 +1,13 @@
+{"sections":[
+ {"title":"至急・今日","items":[
+  {"id":"G1","prio":1,"who":"会社Gmail｜A社 佐藤様","title":"見積の再提示の相談（250万円→値下げ希望）","summary":"金曜の役員会で決裁。値下げ幅は本人の判断が要る","action":"条件を補足に書けば返信の下書き","rec":"d","key":"gmail:demo:1","last_ts":1,"note":"demo"},
+  {"id":"S1","prio":1,"who":"Slack｜#営業 鈴木さん","title":"明日の商談資料のレビュー依頼","summary":"資料リンクあり。締切は今日18時","action":"スレッドに確認コメントの下書き","rec":"s","key":"slack:demo:1","last_ts":1,"note":"demo"},
+  {"id":"N1","prio":1,"who":"通知｜Google Workspace","title":"見慣れない端末からのログイン警告","summary":"本人の操作か確認が要る","action":"本人作業：パスワード変更（Claudeは操作しない）","rec":"n","key":"gmail:demo:2","last_ts":1,"note":"demo"}]},
+ {"title":"今週中","items":[
+  {"id":"G2","prio":2,"who":"個人Gmail｜B社 田中様","title":"1月20日のオンライン登壇の依頼","summary":"カレンダーは空いている","action":"承諾の返信下書き","rec":"s","key":"gmail:demo:3","last_ts":1,"note":"demo"},
+  {"id":"G3","prio":2,"who":"会社Gmail｜C社 高橋様","title":"「社内で確認します」から9日止まり","summary":"最後はこちらの提案送付","action":"進捗確認の返信下書き","rec":"s","key":"gmail:demo:4","last_ts":1,"note":"demo"},
+  {"id":"S2","prio":2,"who":"Slack｜DM 山本さん","title":"経費精算の承認依頼（3件）","summary":"金額は申請どおり","action":"本人作業：承認画面で確認","rec":"n","key":"slack:demo:2","last_ts":1,"note":"demo"}]},
+ {"title":"確認だけ・同僚対応中","items":[
+  {"id":"G4","prio":3,"who":"会社Gmail｜D社","title":"請求書の受領連絡","summary":"経理の伊藤さんが返信済み","action":"何もしない","rec":"n","key":"gmail:demo:5","last_ts":1,"note":"demo"},
+  {"id":"S3","prio":3,"who":"Slack｜#開発","title":"本番デプロイの完了報告","summary":"返信不要","action":"何もしない","rec":"n","key":"slack:demo:3","last_ts":1,"note":"demo"}]}
+]}

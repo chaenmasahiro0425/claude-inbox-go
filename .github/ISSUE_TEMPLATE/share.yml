@@ -1,0 +1,16 @@
+name: 使ってみた / Show & tell
+description: 感想や、自分なりの使い方・改造を共有してください
+labels: ["show-and-tell"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: 使ってみてどうだったか / How it went
+      placeholder: 朝の未読確認が楽になった、ここが使いにくかった など
+    validations:
+      required: true
+  - type: textarea
+    id: custom
+    attributes:
+      label: 自分なりの設定・改造 / Your setup or tweaks
+      description: 定期実行の時刻、config の工夫、手を入れた所など（実データは伏せてください）

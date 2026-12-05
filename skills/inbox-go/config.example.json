@@ -1,0 +1,20 @@
+{
+  "owner": "あなた",
+  "gmail_accounts": ["you@gmail.com", "you@example.co.jp"],
+  "me_regex": "you@gmail\\.com|you@example\\.co\\.jp|山田太郎|Taro Yamada",
+  "staff_regex": "@example\\.co\\.jp",
+  "staff_account_suffix": "example.co.jp",
+  "no_reply_label": "返信不要",
+  "form_from": "",
+  "noise_senders": ["amazon", "google alerts", "paypal", "zoom", "linkedin", "medium", "newsletter"],
+
+  "slack": {
+    "enabled": false,
+    "my_user_id": "U0XXXXXXX",
+    "my_display_name": "山田",
+    "days": 7
+  },
+
+  "stalled_days": 7,
+  "ledger_path": "~/.claude/inbox-go/checked.jsonl"
+}

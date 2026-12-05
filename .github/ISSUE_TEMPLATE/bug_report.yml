@@ -1,0 +1,39 @@
+name: 不具合の報告 / Bug report
+description: うまく動かなかったことを教えてください
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報告ありがとうございます。メール本文・アドレス・社名などの実データは貼らず、ダミーに置き換えてください。
+        Please replace real emails, addresses and company names with dummy data.
+  - type: textarea
+    id: what
+    attributes:
+      label: 何が起きたか / What happened
+      placeholder: 「未読対応して」と頼んだら、一覧が出ずに止まった など
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 本来どうなってほしかったか / Expected
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現の手順 / Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+  - type: textarea
+    id: env
+    attributes:
+      label: 環境 / Environment
+      description: OS、Claude デスクトップアプリの版、gog の版（gog --version）、Slack を使っているか
+      placeholder: macOS 15 / Claude 1.x / gog 0.x / Slack あり
+  - type: textarea
+    id: log
+    attributes:
+      label: エラーの表示 / Error output
+      description: 個人情報を消してから貼ってください
+      render: text
